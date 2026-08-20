@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure aur chai</title>
+</head>
+<body style="background-color: #867b7b;">
+    <button id="orange">Orange</button>
+    <button id="green">Green</button>
+      <button id="blue">blue</button>
+    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Error, corrupti sunt, id quae, enim sint debitis architecto iste ab reprehenderit quisquam culpa odit suscipit autem? Expedita possimus impedit reprehenderit doloribus, facere incidunt, enim quidem obcaecati esse eius eos earum quod illum maxime quos nobis fuga nisi at iste explicabo laboriosam, deleniti maiores? Quam ipsam officiis nesciunt ab suscipit quis asperiores voluptate sequi dignissimos id temporibus eius distinctio magni inventore voluptatem minima nobis vel laboriosam velit, soluta vero! Molestiae atque quos molestias asperiores. Aliquam in consequuntur iste! Alias vel vitae asperiores quas iusto doloremque impedit labore molestias, eius explicabo ullam fugit tempora aut fuga laboriosam facere voluptatum. Necessitatibus vitae architecto nihil amet rem. At, officiis. Hic, quisquam? Illum, quos quo! Repudiandae recusandae ducimus excepturi neque voluptate repellat incidunt fuga corrupti mollitia ea nesciunt quisquam, dignissimos animi nihil aliquam facilis earum soluta, voluptatem, quibusdam facere. Eaque earum asperiores excepturi cupiditate quae dolorem, recusandae temporibus nesciunt dolor maiores molestiae fugit nobis, autem at nulla ea veniam quod adipisci? Quasi, consequatur. Deleniti ducimus numquam labore delectus qui accusantium, laborum quia. Quos id doloremque iure assumenda recusandae saepe ea quasi non inventore praesentium rerum ipsa nulla, impedit soluta dolores, hic modi vitae ab sunt. Pariatur.</p>
+</body>
+
+    <script>
+        // lexical scope ka example on mdn 
+    // function init() {
+    //     let name = "Mozilla"; 
+    //     function displayName() {
+    //         console.log(name); 
+    //     }
+    //     displayName();
+    // }
+    // init();
+
+  // same as we creatd this here same work so we should understand from here  to lericsl scope it is like that chote bde se mang skte hai bde chote se nhi mang sket aur chote chote se nhi mang skte hai  
+    // function outer(){
+    //     let username = "hitesh"
+    //     console.log("OUTER", secret);
+    //     function inner(){
+    //         let secret = "my123"
+    //         console.log("inner", username);
+    //     }
+    //     function innerTwo(){
+    //         console.log("innerTwo", username);
+    //         console.log(secret);
+    //     }
+    //     inner()
+    //     innerTwo()
+
+    // }
+    // outer()
+    // console.log("TOO OUTER", username);
+
+// 
+ // closure property 
+
+ // Jab koi inner function, apne outer function ke variables ko outer function execute hone ke baad bhi access kar pata hai, usse Closure kehte hain.
+   
+    // function makeFunc() {
+    //     const name = "Mozilla";
+    //     function displayName() {
+    //         console.log(name);
+    //     }
+    //     return displayName;
+    // }
+
+    // const myFunc = makeFunc();
+    // myFunc();
+
+    </script>
+    <script>
+        // document.getElementById("orange").onclick =function()
+        // {
+        //     document.body.style.backgroundColor = 'pink';
+        // }
+        //  document.getElementById("orange").onclick =function()
+        // {
+        //     document.body.style.color = 'blue';
+        // }
+       
+         //  yha pr maine do kaam kiye hai same id pr 2 function bnakr 
+         // but niche wala function uper wale ko replace kr denga.
+         //  aur  only niche wale ka hi kaam honga so we do in one function both work 
+         
+        //     document.getElementById("orange").onclick =function()
+        // {
+        //     document.body.style.backgroundColor = 'pink';
+        //     document.body.style.color = 'blue';
+        // }
+
+      //..............................................................
+         
+        //  work of closure 
+
+        //  document.getElementById("orange").onclick =function()
+        // {
+        //     document.body.style.backgroundColor = 'pink';
+        // }
+        // document.getElementById("green").onclick = function(){
+        //     document.body.style.backgroundColor = `green`
+        // }
+       
+         // agara 500 button ho to hr ke liye copy krke elemnt ko pkad kr use deine krna pdenga 
+         // so its vulnerable 
+
+
+         // wew should think and do ki jyada baar na likhn pde 
+
+
+        // function clickHandler(color){
+        //     document.body.style.backgroundColor = `${color}`
+
+        // }
+
+        // document.getElementById('orange').onclick = clickHandler("orange")
+        // document.getElementById('green').onclick = clickHandler("green")
+      
+         //   yahan main problem ye hai ki tum clickHandler() ko immediately call kar rahe ho, event hone par nahi.
+          //  clickHandler() turant execute ho jayegi.Isliye background orange ho jayega. Matlab onclick ko function mila hi nahi.
+
+// so for avoiding this using closure vo outer dunction ka actual lexical scope utha kr de denga 
+
+
+ function clickHandler(color){
+            // document.body.style.backgroundColor = `${color}` // using this line first clickhandler excute itself and colour the page of last function you 
+                                                //called then return function on click me store ho jayenga so we can remose them for better approach 
+             return function(){
+                document.body.style.backgroundColor = `${color}`
+            }
+        }
+
+        document.getElementById('orange').onclick = clickHandler("orange")
+        document.getElementById('green').onclick = clickHandler("green")
+          document.getElementById('blue').onclick = clickHandler("blue")    
+          
+
+    </script>
+</html>

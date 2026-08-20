@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur Javascript</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+
+    // setInterval(function()
+    // {                              // har ek second me date print krta rhenga.
+    //    console.log(date.now());
+    // },1000 );
+
+
+    //  const sayDate = function(){
+    //     console.log("aniket", Date.now());    // dat eare continue print in every one second 
+    // }
+    //   setInterval(sayDate, 1000)
+
+    // clearInterval(intervalId)
+
+
+
+
+    const sayDate = function(str){
+        console.log(str, Date.now());
+    }                                         // esme parameter bhi pass kr skte hai 
+      setInterval(sayDate, 1000, "hi")
+
+
+
+
+    clearInterval(intervalId)                  // setInterval ko rokne ke liye clearInterwal me reference daal do 
+
+
+</script>
+</html>
